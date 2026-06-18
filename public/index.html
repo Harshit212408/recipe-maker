@@ -5,90 +5,277 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="AI Recipe Finder – Input your ingredients and discover delicious recipes you can make right now." />
-  <meta name="keywords" content="recipe finder, cooking, ingredients, AI recipe, meal ideas" />
-  <title>AI Recipe Finder – Cook Smarter</title>
+    content="Rasoi Assistant – India's smartest AI-powered recipe finder. Enter your pantry ingredients and instantly discover authentic Indian recipes you can cook right now." />
+  <meta name="keywords"
+    content="Indian recipe finder, AI recipe, paneer recipes, biryani, dal, cooking, ingredients, meal ideas, Indian food" />
+  <meta name="author" content="Harshit" />
+  <meta property="og:title" content="Rasoi Assistant – Cook Smarter with What You Have" />
+  <meta property="og:description" content="Enter ingredients, discover authentic Indian recipes instantly." />
+  <meta property="og:type" content="website" />
+  <title>Rasoi Assistant – AI Indian Recipe Finder</title>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap"
     rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function (registrations) {
-        for (let registration of registrations) {
-          registration.unregister();
-          console.log('Service worker unregistered');
-        }
-      });
-    }
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rasoi Assistant",
+    "description": "AI-powered Indian recipe finder based on available ingredients",
+    "applicationCategory": "FoodAndDrink",
+    "operatingSystem": "Any"
+  }
   </script>
 </head>
 
 <body>
 
-  <header class="site-header">
+  <!-- ═══════════════════════ CURSOR GLOW ═══════════════════════ -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <header class="site-header" id="site-header">
     <nav class="nav-container">
       <a href="#" class="nav-logo" id="logo-link">
-        <span class="logo-icon">🍲</span>
-        <span class="logo-text">Rasoi Assistant</span>
+        <div class="logo-icon-wrap">
+          <span class="logo-icon">🍲</span>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-text">Rasoi</span>
+          <span class="logo-sub">Assistant</span>
+        </div>
       </a>
       <div class="nav-links">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#ingredient-section" class="nav-link">Find Recipes</a>
-        <a href="#favorites-section" class="nav-link" id="nav-favorites-link">
-          Favorites <span class="fav-badge" id="nav-fav-count">0</span>
+        <a href="#favorites-section" class="nav-link nav-link-fav" id="nav-favorites-link">
+          <span class="fav-heart">♥</span>
+          Favorites
+          <span class="fav-badge" id="nav-fav-count">0</span>
         </a>
       </div>
+      <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
   </header>
 
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
   <section class="hero-section" id="hero">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot" style="background:#d4af37"></span>
-        🪔 Traditional Indian Flavors
-      </div>
-      <h1 class="hero-title">
-        Savor Royal Curries With <br />
-        <span class="hero-title-gradient">Your Kitchen Ingredients</span>
-      </h1>
-      <p class="hero-subtitle">
-        What's in your pantry? From rich Paneer Butter Masala to spicy Dhaba Egg Curry, find the perfect Indian dishes using just what you have on hand.
-      </p>
-      <a href="#ingredient-section" class="hero-cta" id="hero-cta-btn">
-        Start Cooking
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </a>
+
+    <!-- Animated spice particles -->
+    <div class="hero-particles" aria-hidden="true">
+      <span class="particle p1">🌶️</span>
+      <span class="particle p2">🧄</span>
+      <span class="particle p3">🌿</span>
+      <span class="particle p4">⭐</span>
+      <span class="particle p5">🍃</span>
+      <span class="particle p6">✨</span>
+      <span class="particle p7">🌶️</span>
+      <span class="particle p8">🧅</span>
     </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <span class="stat-number">20+</span>
-        <span class="stat-label">Royal Recipes</span>
+
+    <!-- Orb backgrounds -->
+    <div class="hero-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-orb orb-2" aria-hidden="true"></div>
+    <div class="hero-orb orb-3" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-on-load">
+        <span class="badge-pulse"></span>
+        <span>🏆 Traditional Indian Flavors</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-number">Instant</span>
-        <span class="stat-label">Desi Matching</span>
+      <h1 class="hero-title reveal-on-load delay-1">
+        Cook Royal Curries
+        <span class="hero-title-gradient">With What You Have</span>
+      </h1>
+      <p class="hero-subtitle reveal-on-load delay-2" id="hero-typewriter">
+        Enter ingredients from your kitchen — discover authentic Indian recipes ready to cook right now.
+      </p>
+      <div class="hero-actions reveal-on-load delay-3">
+        <a href="#ingredient-section" class="btn-hero-primary" id="hero-cta-btn">
+          <span>Start Cooking</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#how-it-works" class="btn-hero-secondary">
+          <span>See How It Works</span>
+        </a>
+      </div>
+    </div>
+    <!-- Stats bar -->
+    <div class="hero-stats reveal-on-load delay-5">
+      <div class="stat-item">
+        <span class="stat-number" data-count="100">0</span>
+        <span class="stat-plus">+</span>
+        <span class="stat-label">Recipes</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="100">0</span>
+        <span class="stat-plus">%</span>
+        <span class="stat-label">Authentic</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="5">0</span>
+        <span class="stat-plus">s</span>
+        <span class="stat-label">Instant Match</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-dot"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+  <section class="how-section" id="how-it-works">
+    <div class="how-container">
+      <div class="section-header scroll-reveal">
+        <span class="section-eyebrow">Simple Process</span>
+        <h2 class="section-title">How Rasoi Assistant Works</h2>
+        <p class="section-subtitle">From pantry to plate in three simple steps</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step scroll-reveal">
+          <div class="step-icon-wrap">
+            <div class="step-icon">🥦</div>
+            <div class="step-number">01</div>
+          </div>
+          <div class="step-connector" aria-hidden="true"></div>
+          <h3 class="step-title">Add Ingredients</h3>
+          <p class="step-desc">Type or tap ingredients you have in your kitchen — paneer, chicken, lentils, veggies,
+            anything!</p>
+        </div>
+        <div class="how-step scroll-reveal delay-1">
+          <div class="step-icon-wrap">
+            <div class="step-icon">🔍</div>
+            <div class="step-number">02</div>
+          </div>
+          <div class="step-connector" aria-hidden="true"></div>
+          <h3 class="step-title">Smart Matching</h3>
+          <p class="step-desc">Our algorithm matches your ingredients against 100+ authentic Indian recipes with a smart
+            scoring system.</p>
+        </div>
+        <div class="how-step scroll-reveal delay-2">
+          <div class="step-icon-wrap">
+            <div class="step-icon">🍛</div>
+            <div class="step-number">03</div>
+          </div>
+          <h3 class="step-title">Cook & Enjoy</h3>
+          <p class="step-desc">Get step-by-step instructions, missing ingredients, spice lists, and save your favorites
+            for later!</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ═══════════════════════ FEATURED RECIPES (VEG & NON-VEG) ═══════════════════════ -->
+  <section class="featured-section" id="featured">
+    <div class="featured-container">
+      <div class="section-header scroll-reveal">
+        <span class="section-eyebrow">Explore Our Menu</span>
+        <h2 class="section-title">Authentic Recipe Showcase</h2>
+        <p class="section-subtitle">Browse all 100+ authentic Indian delicacies sorted by category</p>
+      </div>
+
+      <!-- Vegetarian Section -->
+      <div class="featured-category-group scroll-reveal">
+        <div class="category-group-header">
+          <h3 class="category-group-title">🌱 Vegetarian Classics</h3>
+          <div class="category-group-actions">
+            <span class="category-group-count" id="veg-carousel-count">0 Recipes</span>
+            <button class="btn-show-all" id="btn-show-all-veg" aria-expanded="false">Show All</button>
+          </div>
+        </div>
+        <div class="featured-carousel-wrap">
+          <button class="carousel-btn carousel-prev" id="veg-carousel-prev" aria-label="Previous Veg Recipes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="featured-carousel" id="veg-carousel">
+            <!-- Populated by JS -->
+          </div>
+          <button class="carousel-btn carousel-next" id="veg-carousel-next" aria-label="Next Veg Recipes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        <div class="carousel-dots" id="veg-carousel-dots"></div>
+      </div>
+
+      <!-- Non-Vegetarian Section -->
+      <div class="featured-category-group scroll-reveal delay-1">
+        <div class="category-group-header">
+          <h3 class="category-group-title">🍖 Non-Vegetarian Delights</h3>
+          <div class="category-group-actions">
+            <span class="category-group-count" id="nonveg-carousel-count">0 Recipes</span>
+            <button class="btn-show-all" id="btn-show-all-nonveg" aria-expanded="false">Show All</button>
+          </div>
+        </div>
+        <div class="featured-carousel-wrap">
+          <button class="carousel-btn carousel-prev" id="nonveg-carousel-prev" aria-label="Previous Non-Veg Recipes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="featured-carousel" id="nonveg-carousel">
+            <!-- Populated by JS -->
+          </div>
+          <button class="carousel-btn carousel-next" id="nonveg-carousel-next" aria-label="Next Non-Veg Recipes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        <div class="carousel-dots" id="nonveg-carousel-dots"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
   <main class="app-main" id="ingredient-section">
 
-    <section class="input-panel glass-card">
+    <!-- Ingredient Input Panel -->
+    <section class="input-panel glass-card scroll-reveal">
       <div class="panel-header">
         <h2 class="panel-title">
           <span class="panel-icon">🥦</span>
           Your Ingredients
         </h2>
-        <p class="panel-subtitle">Add ingredients you have available</p>
+        <p class="panel-subtitle">Add what you have — we'll find what you can cook</p>
       </div>
 
       <div class="ingredient-input-row">
         <div class="input-wrapper">
+          <div class="input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </div>
           <input type="text" id="ingredient-input" class="ingredient-input"
             placeholder="e.g. paneer, spinach, tomatoes..." autocomplete="off" aria-label="Add an ingredient" />
           <div class="input-suggestions" id="suggestions-dropdown" role="listbox" aria-label="Ingredient suggestions">
@@ -102,10 +289,10 @@
         </button>
       </div>
 
+      <!-- Quick add chips -->
       <div class="quick-add-section">
-        <p class="quick-add-label">Quick add:</p>
+        <p class="quick-add-label">⚡ Quick Add</p>
         <div class="quick-add-split-container">
-          <!-- Veg Ingredients Column -->
           <div class="quick-add-panel veg-panel">
             <div class="quick-add-panel-header">
               <span class="header-icon">🥦</span>
@@ -113,7 +300,7 @@
             </div>
             <div class="quick-add-chips" id="quick-chips-veg">
               <button class="chip" data-ingredient="paneer">🧀 Paneer</button>
-              <button class="chip" data-ingredient="yellow lentils">🥣 Yellow Lentils</button>
+              <button class="chip" data-ingredient="yellow lentils">🥣 Dal</button>
               <button class="chip" data-ingredient="potatoes">🥔 Potatoes</button>
               <button class="chip" data-ingredient="cauliflower">🥦 Cauliflower</button>
               <button class="chip" data-ingredient="spinach">🥬 Spinach</button>
@@ -130,12 +317,11 @@
               <button class="chip" data-ingredient="kidney beans">🍛 Kidney Beans</button>
               <button class="chip" data-ingredient="yogurt">🥛 Yogurt</button>
               <button class="chip" data-ingredient="butter">🧈 Butter</button>
-              <button class="chip" data-ingredient="lemon juice">🍋 Lemon Juice</button>
+              <button class="chip" data-ingredient="lemon juice">🍋 Lemon</button>
               <button class="chip" data-ingredient="green chilies">🌶️ Green Chilies</button>
             </div>
           </div>
-          
-          <!-- Non-Veg Ingredients Column -->
+
           <div class="quick-add-panel nonveg-panel">
             <div class="quick-add-panel-header">
               <span class="header-icon">🍗</span>
@@ -151,8 +337,10 @@
         </div>
       </div>
 
+      <!-- Selected tags -->
       <div class="ingredient-tags" id="ingredient-tags" role="list" aria-label="Selected ingredients"></div>
 
+      <!-- Find button row -->
       <div class="find-recipes-row">
         <span class="ingredient-count-label" id="ingredient-count-label">0 ingredients selected</span>
         <button class="btn-find-recipes" id="find-recipes-btn" disabled aria-label="Find matching recipes">
@@ -166,14 +354,22 @@
       </div>
     </section>
 
+    <!-- Loading -->
     <div class="loading-container" id="loading-container" aria-live="polite" aria-busy="true" hidden>
-      <div class="loading-spinner"></div>
-      <p class="loading-text">Matching your ingredients...</p>
+      <div class="food-loader">
+        <span class="food-emoji e1">🍛</span>
+        <span class="food-emoji e2">🥘</span>
+        <span class="food-emoji e3">🍲</span>
+        <span class="food-emoji e4">🫕</span>
+      </div>
+      <p class="loading-text">Matching your ingredients<span
+          class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
     </div>
 
+    <!-- Results -->
     <section class="results-section" id="results-section" hidden>
       <div class="results-header">
-        <h2 class="results-title" id="results-title">Recipes for you</h2>
+        <h2 class="results-title" id="results-title">Recipes for You</h2>
         <div class="results-controls">
           <span class="results-count" id="results-count"></span>
           <select class="sort-select" id="sort-select" aria-label="Sort recipes">
@@ -185,16 +381,14 @@
       </div>
 
       <div class="results-split-container">
-        <!-- Veg Results Column -->
+        <!-- VEG Column -->
         <div class="results-column veg-results">
           <div class="results-column-banner">
             <div class="banner-wood">
               <span class="banner-icon">🥦</span>
               <span class="banner-title">VEG</span>
             </div>
-            <div class="banner-subwood">
-              <span>Essential Vegetables.</span>
-            </div>
+            <div class="banner-subwood"><span>Essential Vegetables</span></div>
             <span class="results-column-count" id="veg-results-count">0 recipes</span>
           </div>
 
@@ -204,33 +398,29 @@
               <p class="subsection-subtitle">You have all the required ingredients.</p>
             </div>
             <div class="recipe-grid" id="veg-ready-recipe-grid" role="list"></div>
-            <div class="empty-subsection-msg" id="veg-ready-empty-msg" style="display: none;">
-              Add more ingredients to cook recipes instantly!
-            </div>
+            <div class="empty-subsection-msg" id="veg-ready-empty-msg" style="display:none;">Add more ingredients to
+              unlock ready-to-cook recipes!</div>
           </div>
 
           <div class="results-subsection" id="veg-requires-addons-section">
             <div class="subsection-header">
-              <h3 class="subsection-title">🛒 Recipes with Add-ons</h3>
-              <p class="subsection-subtitle">Missing some ingredients, but close to ready.</p>
+              <h3 class="subsection-title">🛒 Needs a Few More</h3>
+              <p class="subsection-subtitle">Close to ready — just missing a few.</p>
             </div>
             <div class="recipe-grid" id="veg-addons-recipe-grid" role="list"></div>
-            <div class="empty-subsection-msg" id="veg-addons-empty-msg" style="display: none;">
-              No extra ingredients needed for other recipes!
-            </div>
+            <div class="empty-subsection-msg" id="veg-addons-empty-msg" style="display:none;">You have everything — no
+              add-ons needed!</div>
           </div>
         </div>
 
-        <!-- Non-Veg Results Column -->
+        <!-- NON-VEG Column -->
         <div class="results-column nonveg-results">
           <div class="results-column-banner">
             <div class="banner-wood">
               <span class="banner-icon">🍗</span>
               <span class="banner-title">NON-VEG</span>
             </div>
-            <div class="banner-subwood">
-              <span>Essential Vegetables.</span>
-            </div>
+            <div class="banner-subwood"><span>Meat & Seafood</span></div>
             <span class="results-column-count" id="nonveg-results-count">0 recipes</span>
           </div>
 
@@ -240,32 +430,34 @@
               <p class="subsection-subtitle">You have all the required ingredients.</p>
             </div>
             <div class="recipe-grid" id="nonveg-ready-recipe-grid" role="list"></div>
-            <div class="empty-subsection-msg" id="nonveg-ready-empty-msg" style="display: none;">
-              Add more ingredients to cook recipes instantly!
-            </div>
+            <div class="empty-subsection-msg" id="nonveg-ready-empty-msg" style="display:none;">Add more ingredients to
+              unlock ready-to-cook recipes!</div>
           </div>
 
           <div class="results-subsection" id="nonveg-requires-addons-section">
             <div class="subsection-header">
-              <h3 class="subsection-title">🛒 Recipes with Add-ons</h3>
-              <p class="subsection-subtitle">Missing some ingredients, but close to ready.</p>
+              <h3 class="subsection-title">🛒 Needs a Few More</h3>
+              <p class="subsection-subtitle">Close to ready — just missing a few.</p>
             </div>
             <div class="recipe-grid" id="nonveg-addons-recipe-grid" role="list"></div>
-            <div class="empty-subsection-msg" id="nonveg-addons-empty-msg" style="display: none;">
-              No extra ingredients needed for other recipes!
-            </div>
+            <div class="empty-subsection-msg" id="nonveg-addons-empty-msg" style="display:none;">You have everything —
+              no add-ons needed!</div>
           </div>
         </div>
       </div>
 
-    <div class="no-results" id="no-results" hidden>
-      <div class="no-results-icon">🤔</div>
-      <h3>No matching recipes found</h3>
-      <p>Try adding more common ingredients like <strong>garlic, onion, eggs, or butter</strong> to get more matches.
-      </p>
-      <button class="btn-secondary" id="clear-and-retry-btn">Clear & Try Again</button>
-    </div>
+      <!-- No Results -->
+      <div class="no-results" id="no-results" hidden>
+        <div class="no-results-icon">🤔</div>
+        <h3>No matching recipes found</h3>
+        <p>Try adding more common ingredients like <strong>garlic, onion, eggs, or butter</strong> to get more matches.
+        </p>
+        <button class="btn-secondary" id="clear-and-retry-btn">Clear & Try Again</button>
+      </div>
 
+    </section>
+
+    <!-- Favorites Section -->
     <section class="favorites-section glass-card" id="favorites-section" hidden>
       <div class="panel-header">
         <h2 class="panel-title">
@@ -279,52 +471,67 @@
 
   </main>
 
+  <!-- ═══════════════════════ RECIPE DETAIL MODAL ═══════════════════════ -->
   <div class="modal-overlay" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modal-recipe-name"
     hidden>
     <div class="modal-container">
       <button class="modal-close-btn" id="modal-close-btn" aria-label="Close recipe detail">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       </button>
 
+      <!-- Modal Hero -->
       <div class="modal-hero">
-        <div class="modal-emoji" id="modal-emoji"></div>
+        <div class="modal-emoji-wrap">
+          <div class="modal-emoji" id="modal-emoji"></div>
+          <div class="modal-emoji-ring" id="modal-emoji-ring"></div>
+        </div>
         <div class="modal-hero-info">
-          <div class="modal-category-badge" id="modal-category"></div>
+          <div class="modal-badges-row">
+            <div class="modal-category-badge" id="modal-category"></div>
+            <div class="modal-type-badge" id="modal-type-badge"></div>
+          </div>
           <h2 class="modal-recipe-name" id="modal-recipe-name"></h2>
           <p class="modal-description" id="modal-description"></p>
           <div class="modal-meta">
-            <span class="meta-item" id="modal-prep">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              <span>Prep: <strong id="modal-prep-time"></strong></span>
+              Prep: <strong id="modal-prep-time"></strong>
             </span>
             <span class="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2c0 6-4 10-4 14a4 4 0 0 0 8 0c0-4-4-8-4-14z" />
               </svg>
-              <span>Cook: <strong id="modal-cook-time"></strong></span>
+              Cook: <strong id="modal-cook-time"></strong>
             </span>
             <span class="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
-              <span>Serves: <strong id="modal-servings"></strong></span>
+              Serves: <strong id="modal-servings"></strong>
             </span>
             <span class="meta-item difficulty-badge" id="modal-difficulty-badge">
               <strong id="modal-difficulty"></strong>
             </span>
           </div>
+
+          <!-- Modal Nutrition -->
+          <div class="modal-nutrition" id="modal-nutrition" style="display:none">
+            <div class="nutrition-pill"><span>🔥 Calories:</span> <strong id="modal-cal"></strong></div>
+            <div class="nutrition-pill"><span>💪 Protein:</span> <strong id="modal-pro"></strong></div>
+            <div class="nutrition-pill"><span>🍞 Carbs:</span> <strong id="modal-carb"></strong></div>
+            <div class="nutrition-pill"><span>🥑 Fat:</span> <strong id="modal-fat"></strong></div>
+          </div>
+
           <div class="modal-match-bar-wrapper" id="modal-match-bar-wrapper">
             <span class="match-bar-label">Match Score</span>
             <div class="match-bar-track">
@@ -335,6 +542,7 @@
         </div>
       </div>
 
+      <!-- Modal Body -->
       <div class="modal-body">
         <div class="modal-columns">
 
@@ -352,7 +560,7 @@
 
             <div class="missing-section" id="modal-missing-section" hidden>
               <h4 class="missing-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 8v4M12 16h.01" />
@@ -364,16 +572,15 @@
 
             <div class="spices-section" id="modal-spices-section" style="display:none">
               <h4 class="spices-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a5 5 0 0 1 5 5c0 4-5 11-5 11S7 11 7 7a5 5 0 0 1 5-5z"/>
-                  <circle cx="12" cy="7" r="1.5"/>
+                  <path d="M12 2a5 5 0 0 1 5 5c0 4-5 11-5 11S7 11 7 7a5 5 0 0 1 5-5z" />
+                  <circle cx="12" cy="7" r="1.5" />
                 </svg>
-                Built-in Spices &amp; Pantry Staples
+                Spices & Pantry Staples
               </h4>
               <ul class="spices-list" id="modal-spices-list"></ul>
             </div>
-
           </div>
 
           <div class="modal-col modal-col-steps">
@@ -396,25 +603,40 @@
 
         <div class="modal-footer">
           <button class="btn-favorite-modal" id="modal-fav-btn" aria-label="Save to favorites">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path
                 d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
             <span id="modal-fav-text">Save to Favorites</span>
           </button>
-          <button class="btn-close-modal" id="modal-close-footer-btn">Close</button>
+          <button class="btn-close-modal" id="modal-close-footer-btn">Close Recipe</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- ═══════════════════════ TOAST ═══════════════════════ -->
   <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
 
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
   <footer class="site-footer">
-    <div class="footer-content">
-      <p class="footer-brand">🌿 <strong>Kitchen Assistant</strong></p>
-      <p class="footer-tagline">Making cooking easier, one ingredient at a time.</p>
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <a href="#" class="footer-logo">
+          <span>🍲</span>
+          <strong>Rasoi Assistant</strong>
+        </a>
+        <p class="footer-tagline">Making authentic Indian cooking accessible — one ingredient at a time.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#ingredient-section">Find Recipes</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
