@@ -169,6 +169,3 @@ recipe-finder/
 
 ---
 
-## 📄 License
-
-MIT © 2024 Harshit
